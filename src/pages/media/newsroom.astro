@@ -6,9 +6,9 @@ import PageHero from '../../components/PageHero.astro';
 import newsData from '../../data/news.json';
 import '../../styles/category-tabs.css';
 
-const title = 'Articles & Coverage – JPEG XL';
+const title = 'JPEG XL News, Articles and Presentations';
 const description =
-  'Stay up-to-date with the latest articles, presentations, and media coverage for JPEG XL.';
+  'Browse articles, conference talks and technical documents about JPEG XL, including the design of the format and how photographers and developers use it.';
 
 type NewsItem = {
   title?: string;
@@ -124,6 +124,7 @@ const tagSections = [
 <BaseLayout
   title={title}
   description={description}
+  structuredData={{ '@type': 'CollectionPage' }}
   canonical="https://jpegxl.info/media/newsroom.html"
 >
 

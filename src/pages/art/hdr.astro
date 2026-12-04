@@ -3,12 +3,18 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Wave from '../../components/Wave.astro';
 import '../../styles/art.css';
 
-const title = "JXL Art (HDR) – JPEG XL";
-const description = "HDR JXL art with links to source. Separate page to avoid SDR/HDR mix.";
+const title = "High Dynamic Range Art in JPEG XL";
+const description = "View HDR artwork made with the JXL Art tool, from neon fractals to test patterns. Open the source code for each piece and try it on an HDR display.";
 const canonical = "https://jpegxl.info/art/hdr.html";
 ---
 
-<BaseLayout title={title} description={description} canonical={canonical} usesJxlWasmFallback>
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  structuredData={{ '@type': 'CollectionPage' }}
+  usesJxlWasmFallback
+>
   <Fragment slot="head">
     <!-- Local JXL.js fallback renderer for browsers without native JPEG XL support.
          preferHdr: on HDR displays in Chromium, decode to a cICP-tagged PNG so the

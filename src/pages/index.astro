@@ -8,7 +8,7 @@ import Wave from '../components/Wave.astro';
 
 const title = 'JPEG XL: Superior Image Compression';
 const description =
-  'Explore JPEG XL, the next-generation image format delivering superior compression, fast encoding/decoding, and seamless JPEG transcoding. The future of image compression is here.';
+  'Explore JPEG XL through side-by-side image comparisons. See how compression affects quality and file size, test browser support and find software for JXL files.';
 const keywords =
   'JPEG XL, Image Compression, Encoding, Decoding, Lossless, Visually Lossless, JPEG Transcoding, Wide Gamut, HDR, Progressive Images';
 ---
@@ -17,6 +17,7 @@ const keywords =
   title={title}
   description={description}
   canonical="https://jpegxl.info/"
+  structuredData={{ '@type': 'WebSite', name: 'JPEG XL Community' }}
   keywords={keywords}
   author="JPEG XL Community"
   footerVariant="full"
@@ -87,7 +88,7 @@ const keywords =
               <a href="https://jpeg.org/jpegxl/">
                 <img src="/images/JPEG-Committee-logos/jpegxl-logo.svg" alt="JPEG XL committee" class="side_image" />
               </a>
-              JPEG&nbsp;XL is a new international standard&ensp;(<a href="https://www.iso.org/standard/85066.html?browse=tc"
+              JPEG&nbsp;XL is a new international standard&ensp;(<a href="https://jpeg.org/jpegxl/workplan.html"
                 >ISO/IEC 18181</a
               >)&ensp;created by the <a href="https://jpeg.org/">JPEG committee</a>. This website is a resource by and for
               the wider community of enthusiasts who want to promote this new standard. More information can also be found

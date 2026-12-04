@@ -9,7 +9,13 @@ const description =
 const canonical = 'https://jpegxl.info/art/';
 ---
 
-<BaseLayout title={title} description={description} canonical={canonical} usesJxlWasmFallback>
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  structuredData={{ '@type': 'CollectionPage' }}
+  usesJxlWasmFallback
+>
   <Fragment slot="head">
     <!-- Local JXL.js fallback renderer for browsers without native JPEG XL support. -->
     <script is:inline src="/resources/jxl-mark-embedded.js"></script>

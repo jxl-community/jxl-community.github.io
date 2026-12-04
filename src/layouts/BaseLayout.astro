@@ -15,6 +15,7 @@ type Props = {
   title: string;
   description?: string;
   canonical?: string;
+  structuredData?: { '@type': string; [key: string]: unknown };
   /** OG/Twitter image. Absolute URL, or site-relative path (resolved against `site`). */
   ogImage?: string;
   ogType?: string;
@@ -29,6 +30,7 @@ const {
   title,
   description,
   canonical,
+  structuredData,
   ogImage = '/images/OG_Image-JPEG_XL-neon-tunnel-glow.webp',
   ogType = 'website',
   keywords,
@@ -44,6 +46,14 @@ const {
 const canonicalUrl = new URL(canonical ?? Astro.url.pathname, Astro.site).href;
 const ogImageUrl = new URL(ogImage, Astro.site).href;
 const searchable = !robots.toLowerCase().split(/[\s,]+/).includes('noindex');
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  url: canonicalUrl,
+  name: title,
+  description,
+  ...structuredData,
+};
 ---
 
 <!doctype html>
@@ -57,6 +67,10 @@ const searchable = !robots.toLowerCase().split(/[\s,]+/).includes('noindex');
     {keywords ? <meta name="keywords" content={keywords} /> : null}
     {author ? <meta name="author" content={author} /> : null}
     <link rel="canonical" href={canonicalUrl} />
+
+    {searchable && (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(pageSchema).replace(/</g, '\\u003c')} />
+    )}
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content={ogType} />

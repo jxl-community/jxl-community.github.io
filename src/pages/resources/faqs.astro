@@ -7,8 +7,8 @@ import CategoryTabs from '../../components/CategoryTabs.astro';
 import PageHero from '../../components/PageHero.astro';
 import '../../styles/category-tabs.css';
 
-const title = 'FAQs – JPEG XL';
-const description = 'Frequently asked questions about the JPEG XL image format.';
+const title = 'Frequently Asked Questions About JPEG XL';
+const description = 'Find answers to common JPEG XL questions, from opening and converting images to checking browser support and recovering the original JPEG from a JXL file.';
 const canonical = 'https://jpegxl.info/resources/faqs.html';
 
 const categories = (await getCollection('faq')).sort((a, b) => a.data.order - b.data.order);
@@ -86,7 +86,6 @@ const rendered = categories.map((entry) => ({
 const updatedCategories = rendered.filter(({ entry }) => entry.data.lastUpdated);
 
 const faqJsonLd = {
-  '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: rendered.flatMap(({ items }) =>
     items.map((item) => ({
@@ -105,11 +104,8 @@ const faqJsonLd = {
   title={title}
   description={description}
   canonical={canonical}
+  structuredData={faqJsonLd}
 >
-  <Fragment slot="head">
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
-
-  </Fragment>
 
   <PageHero
     title="FAQs"

@@ -301,6 +301,25 @@ const manifest = { codecs: CODECS, images };
         <p class="pd-status" id="pd-status" hidden></p>
         <p class="pd-meta" id="pd-meta"></p>
         <p class="pd-credit" id="pd-credit"></p>
+
+        <section class="pd-notes">
+          <h2>Reading the comparison</h2>
+          <p>
+            Choose a photograph and drag the slider slowly from the left. Stop when you can first
+            recognize the subject in either pane, then read the byte count below it. A pane can
+            stay blank until its decoder has enough data to draw the first pixels.
+          </p>
+          <p>
+            With JPEG selected, try the same photograph with Sequential and Progressive encoding.
+            Watch where detail appears first and when small features become sharp. Both panes get
+            the same byte budget. The smaller file can finish while the larger one is still loading.
+          </p>
+          <p>
+            Try the same image in a second browser. The left pane uses the browser’s own decoder,
+            so the first visible preview can differ. The JPEG XL pane uses the same decoder in
+            both browsers.
+          </p>
+        </section>
       </div>
 
     </main>

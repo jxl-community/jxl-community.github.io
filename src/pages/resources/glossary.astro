@@ -6,8 +6,8 @@ import PageHero from '../../components/PageHero.astro';
 import glossaryData from '../../data/glossary.json';
 import '../../styles/category-tabs.css';
 
-const title = 'Glossary – JPEG XL';
-const description = 'Definitions of terms used in the JPEG XL ecosystem.';
+const title = 'JPEG XL Glossary of Image Compression Terms';
+const description = 'Look up terms used in JPEG XL and image compression, from alpha channels and bit depth to perceptual quality metrics, color spaces and competing formats.';
 
 // Group terms by subcategory (tab order = first appearance in the JSON),
 // alphabetized within each tab. Definitions are trusted HTML from our own data.
@@ -24,6 +24,7 @@ const grouped = subcategories.map((subcategory) => ({
 <BaseLayout
   title={title}
   description={description}
+  structuredData={{ '@type': 'CollectionPage' }}
   canonical="https://jpegxl.info/resources/glossary.html"
 >
 

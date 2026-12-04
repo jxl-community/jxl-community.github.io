@@ -170,7 +170,7 @@ export const software: SoftwareEntry[] = [
   {
     id: 'lookquick',
     name: 'LookQuick',
-    url: 'https://apps.apple.com/us/app/lookquick/id6759767692?mt=12',
+    url: 'https://inspirationull.com/lookquick',
     category: 'view',
     platforms: ['macos'],
     description: 'Quick Look previews with animated JPEG XL playback and adjustable frame rate.',
@@ -839,14 +839,14 @@ export const software: SoftwareEntry[] = [
   {
     id: 'imlib2',
     name: 'Imlib2',
-    url: 'https://docs.enlightenment.org/api/imlib2/html/',
+    url: 'https://archlinux.org/packages/extra/x86_64/imlib2/',
     category: 'view',
     platforms: ['linux'],
     description: 'JPEG XL loading for applications that use Imlib2.',
     sources: [
       {
         label: 'Support details',
-        url: 'https://docs.enlightenment.org/api/imlib2/html/',
+        url: 'https://archlinux.org/packages/extra/x86_64/imlib2/',
       },
     ],
   },
@@ -1179,7 +1179,7 @@ export const software: SoftwareEntry[] = [
     url: 'https://google.github.io/attention-center/',
     category: 'demo',
     platforms: ['browser'],
-    description: 'See how a JPEG XL image appears as partial bytes are loaded.',
+    description: 'Choose a sample image and adjust how many bytes have loaded. Watch which part of the photograph comes into focus first as you move the slider.',
     sources: [
       {
         label: 'Support details',
@@ -1193,7 +1193,7 @@ export const software: SoftwareEntry[] = [
     url: 'https://www.januschka.com/jxl-art/',
     category: 'demo',
     platforms: ['browser'],
-    description: 'Write human-readable syntax that compiles to a compact JPEG XL bitstream.',
+    description: 'Open a preset, change a number in the source and run it to see how the pattern changes. Download the resulting artwork as a compact JPEG XL file.',
     sources: [
       {
         label: 'Support details',
@@ -1213,7 +1213,7 @@ export const software: SoftwareEntry[] = [
     url: 'https://saklistudio.com/jxltests/',
     category: 'demo',
     platforms: ['browser'],
-    description: 'Explore a collection of practical JPEG XL browser tests.',
+    description: 'Compare what your browser displays with the expected results for each sample. Try color profiles, transparency and animation to see which JPEG XL features it handles.',
     sources: [
       {
         label: 'Support details',
@@ -1233,7 +1233,7 @@ export const software: SoftwareEntry[] = [
     url: 'https://sneyers.info/jxltran/',
     category: 'demo',
     platforms: ['browser'],
-    description: 'Crop, rotate, and adjust a JPEG XL image through reversible transforms.',
+    description: 'Crop or rotate a JPEG XL image without re-encoding it. Compare the input and output, then copy the command to repeat the same edit on your own machine.',
     sources: [
       {
         label: 'Support details',
