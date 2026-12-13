@@ -22,6 +22,14 @@ body {
   background-color: var(--visualizer-surface);
 }
 
+.section-hero .wrapper-text._40em {
+  max-width: 100%;
+}
+
+.code-distance_vs_effort {
+  max-width: 896px;
+}
+
 .container {
   display: flex;
   flex-direction: column;
@@ -49,8 +57,7 @@ body {
 
 
 #slider {
-  width: 896px;
-  /* Match the width of .info */
+  width: 100%;
   margin-top: 24px;
   background-color: var(--visualizer-surface);
 }
@@ -143,8 +150,7 @@ input[type=range]::-webkit-slider-container {
 
 .image-pan-viewport {
   position: relative;
-  width: 896px;
-  max-width: 100%;
+  width: 100%;
   aspect-ratio: 2 / 1;
   overflow: hidden;
   background-color: var(--visualizer-canvas);
@@ -194,6 +200,7 @@ input[type=range]::-webkit-slider-container {
 .image-slider-container {
   display: flex;
   align-items: flex-start;
+  width: 100%;
 }
 
 .visualizer-notes {
@@ -202,7 +209,7 @@ input[type=range]::-webkit-slider-container {
 }
 
 .tradeoff-chart {
-  width: min(896px, 100%);
+  width: 100%;
   margin-top: clamp(3rem, 7vw, 5rem);
   padding: clamp(1.25rem, 3vw, 2rem);
   box-sizing: border-box;
@@ -383,7 +390,7 @@ input[type=range]::-webkit-slider-container {
 
 .bottom-container {
   display: flex;
-  width: 896px;
+  width: 100%;
   flex-direction: column;
   margin: 0;
 }
@@ -449,7 +456,7 @@ input[type=range]::-webkit-slider-container {
 }
 
 .slider-container {
-  width: 896px;
+  width: 100%;
   margin-top: 10px;
   font-size: 14px;
   /* Smaller font for the labels */
@@ -527,7 +534,7 @@ input[type=range]::-webkit-slider-container {
   margin-top: 20px;
   display: flex;
   justify-content: space-between;
-  width: 896px;
+  width: 100%;
   text-align: center;
   font-size: 20px;
 
@@ -556,11 +563,10 @@ input[type=range]::-webkit-slider-container {
   /* for modern browsers */
 }
 
-@media (min-width: 768px) {
+/* Leave room beside the centered image for the effort and zoom controls. */
+@media (min-width: 1152px) {
   .image-slider-container {
     position: relative;
-    width: 896px;
-    max-width: 100%;
   }
 
   .effort-slider-container {
@@ -571,13 +577,7 @@ input[type=range]::-webkit-slider-container {
   }
 }
 
-@media (max-width: 767px) {
-  .code-distance_vs_effort .container {
-    width: 100%;
-    padding-inline: 1rem;
-    box-sizing: border-box;
-  }
-
+@media (width < 1152px) {
   #image-dropdown {
     align-self: stretch;
     width: 100%;
@@ -591,18 +591,6 @@ input[type=range]::-webkit-slider-container {
   .image-slider-container {
     flex-direction: column;
     gap: 1.5rem;
-    width: 100%;
-  }
-
-  .image-pan-viewport,
-  #image,
-  .bottom-container,
-  .slider-container,
-  #slider,
-  .info {
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
   }
 
   .image-pan-viewport:not(.is-zoomed) {
@@ -677,10 +665,6 @@ input[type=range]::-webkit-slider-container {
     font-size: 0.75rem;
   }
 
-  .bottom-container {
-    margin: 0;
-  }
-
   .slider-container {
     align-items: stretch;
     margin-top: 0;
@@ -707,6 +691,14 @@ input[type=range]::-webkit-slider-container {
   .info .label,
   .info span {
     font-size: inherit;
+  }
+}
+
+@media (max-width: 767px) {
+  .code-distance_vs_effort .container {
+    width: 100%;
+    padding-inline: 1rem;
+    box-sizing: border-box;
   }
 
   .tradeoff-chart {
