@@ -576,6 +576,29 @@ export const software: SoftwareEntry[] = [
     logo: '/images/sw_rawtherapee.svg',
   },
   {
+    id: 'image-tool-plus',
+    name: 'Image Tool+',
+    url: 'https://d1v1b.com/en/products/image-tool',
+    category: 'convert',
+    platforms: ['macos'],
+    description:
+      'Batch image conversion on macOS, including JPEG XL encoding, with resizing, watermarking, and background removal. Runs fully locally.',
+    sources: [
+      {
+        label: 'Support details',
+        url: 'https://d1v1b.com/en/products/image-tool',
+      },
+    ],
+    capabilities: ['export'],
+    requirements: 'macOS 12 or newer; one-time purchase.',
+    links: [
+      {
+        label: 'Mac App Store',
+        url: 'https://apps.apple.com/app/id1524216218',
+      },
+    ],
+  },
+  {
     id: 'incredible-tools',
     name: 'incredible.tools',
     url: 'https://incredible.tools/jxl-to-jpg',
