@@ -1012,6 +1012,27 @@ export const software: SoftwareEntry[] = [
     logo: '/images/sw_libvips.png',
   },
   {
+    id: 'purejsimage',
+    name: 'PureJsImage',
+    url: 'https://purejsimage.com/jpeg-xl/',
+    category: 'build',
+    platforms: ['runtime'],
+    description: 'TypeScript library for reading and writing still JPEG XL images.',
+    capabilities: ['open', 'export', 'jpeg-reconstruction'],
+    requirements:
+      'Node.js 22+ or a modern browser. Exact JPEG recovery requires a compatible file.',
+    sources: [
+      {
+        label: 'Supported JPEG XL features',
+        url: 'https://github.com/a-r-d/PureJsImage/blob/v0.21.0/jpegxl-codec-support.md',
+      },
+      {
+        label: 'JPEG reconstruction demo',
+        url: 'https://purejsimage.com/jpeg-xl/jpeg-recompression/',
+      },
+    ],
+  },
+  {
     id: 'sail',
     name: 'SAIL',
     url: 'https://sail.software/',
