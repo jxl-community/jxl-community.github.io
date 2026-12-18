@@ -66,18 +66,19 @@
     slides[0].classList.add('is-active');
 
     // Create one dot per slide
-    slides.forEach(function (_, i) {
+    slides.forEach(function (slide, i) {
       const dot = document.createElement('button');
       dot.type = 'button';
-      dot.className = 'w-slider-dot' + (i === 0 ? ' is-active' : '');
-      dot.setAttribute('aria-label', 'Slide ' + (i + 1));
+      dot.className = 'dot w-slider-dot';
+      dot.setAttribute('aria-label', slide.querySelector('img')?.alt || 'Slide ' + (i + 1));
+      dot.setAttribute('aria-pressed', String(i === current));
       dot.addEventListener('click', function () {
         if (i === current) return;
         slides[current].classList.remove('is-active');
-        nav.querySelectorAll('.w-slider-dot')[current].classList.remove('is-active');
+        nav.querySelectorAll('.w-slider-dot')[current].setAttribute('aria-pressed', 'false');
         current = i;
         slides[current].classList.add('is-active');
-        dot.classList.add('is-active');
+        dot.setAttribute('aria-pressed', 'true');
       });
       nav.appendChild(dot);
     });

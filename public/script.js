@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', function () {
         let imagesData = [];
         let currentIndex = 0;
         let interval;
-        let isTransitioning = false;
+        let pendingSwap;
 
         fetch(imagesDataPath)
             .then(response => response.json())
@@ -43,10 +43,12 @@ document.addEventListener('DOMContentLoaded', function () {
             const dotsContainer = section.querySelector('.dots');
             const uniqueTitles = [...new Set(imagesData.map(image => image.Title))];
             uniqueTitles.forEach((title, index) => {
-                const dot = document.createElement('span');
+                const dot = document.createElement('button');
+                dot.type = 'button';
                 dot.classList.add('dot');
+                dot.setAttribute('aria-label', `Show image ${index + 1} of ${uniqueTitles.length}: ${title}`);
                 dot.addEventListener('click', () => {
-                    if (isTransitioning) return;
+                    if (currentIndex === index) return;
                     currentIndex = index;
                     showImages(currentIndex, section, imagesData, imagesFolder, true);
                     resetAutoChange(section, imagesData, imagesFolder, offset);
@@ -79,23 +81,19 @@ document.addEventListener('DOMContentLoaded', function () {
             }
 
             // Crossfade: fade out, swap while hidden, fade in
-            isTransitioning = true;
+            // A second selection during the fade should replace the pending image.
+            clearTimeout(pendingSwap);
             jpegElement.classList.add('fade');
             jxlPicture.classList.add('fade');
 
-            setTimeout(() => {
+            pendingSwap = setTimeout(() => {
                 jpegElement.src = `./${imagesFolder}/${jpegImage.FileName}`;
                 jpegElement.alt = jpegImage.Title;
                 updatePicture(jxlPicture, imagesFolder, jxlImage, jpegImage);
                 updateMetadata(section, jpegImage, jxlImage, jpegFileSizeKB, jxlFileSizeKB);
 
-                requestAnimationFrame(() => {
-                    jpegElement.classList.remove('fade');
-                    jxlPicture.classList.remove('fade');
-                    setTimeout(() => {
-                        isTransitioning = false;
-                    }, 600);
-                });
+                jpegElement.classList.remove('fade');
+                jxlPicture.classList.remove('fade');
             }, 600);
 
             updateDots(section, index);
@@ -136,12 +134,13 @@ document.addEventListener('DOMContentLoaded', function () {
             const dots = section.querySelectorAll('.dot');
             dots.forEach((dot, dotIndex) => {
                 dot.classList.toggle('active', dotIndex === index);
+                dot.setAttribute('aria-pressed', String(dotIndex === index));
             });
         }
 
         function startAutoChange(section, imagesData, imagesFolder, offset) {
             interval = setInterval(() => {
-                if (isTransitioning) return;
+                if (section.matches(':focus-within')) return;
                 currentIndex = (currentIndex + 1) % (imagesData.length / 2);
                 showImages(currentIndex, section, imagesData, imagesFolder, true);
             }, 6000 + offset);

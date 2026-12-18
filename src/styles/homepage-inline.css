@@ -67,24 +67,9 @@
   opacity: 0;
 }
 
-.dots-container {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  max-height: 100%;
-  padding-left: 0;
-  flex: 0 0 auto;
-  position: absolute;
-  right: clamp(0.5rem, 2vw, 1rem);
-  top: 50%;
-  transform: translateY(-50%);
-}
-
 .dots {
   display: flex;
   flex-direction: column;
-  position: relative;
-  margin-left: 4px;
 }
 
 /* Fluid page padding + media sizing for the three sections called out */
@@ -359,16 +344,32 @@
   width: 100%;
 }
 
-/* Dots: top-right of the comparison row, just outside the right image. */
-.section-visually-lossless .dots-container,
-.section-lossless-transcoding .dots-container {
+/* Keep the selectors beside the photos only when there is room for the buttons. */
+.container-2col-span .dots {
   position: absolute;
   top: 8px;
   left: calc(100% + 6px);
-  right: auto;
-  transform: none;
-  max-height: none;
-  width: max-content;
+}
+
+@media (max-width: 991px) {
+  .container-2col-span {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .container-2col-span .dots {
+    position: static;
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: center;
+    margin-top: 0.5rem;
+    --dot-target: 44px;
+  }
+
+  /* Tighten all horizontal comparison rows while keeping a 24px tap target. */
+  .dots button.dot {
+    width: max(24px, calc(var(--dot-target) * 0.8));
+  }
 }
 
 /* Keep the JPEG / JPEG XL pills aligned to the image edges */
@@ -466,29 +467,40 @@
   max-width: none;
 }
 
-.dot {
-  width: 10px;
-  height: 10px;
+/* The visible circle is smaller than the button's hit area. */
+button.dot {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: var(--dot-target, 28px);
+  height: var(--dot-target, 28px);
+  padding: 0;
+  border: 0;
   border-radius: 50%;
-  background-color: var(--overlay--white-film);
-  margin: 5px 0;
+  background: transparent;
   cursor: pointer;
 }
 
-.dot.active {
-  background-color: var(--accent--lime--P3--600);
+button.dot::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--overlay--white-55);
 }
 
-/* Native buttons retain the original dots' size, spacing, and colors. */
-button.dot {
-  appearance: none;
-  padding: 0;
-  border: 0;
+button.dot:hover::before {
+  background: var(--overlay--white-85);
+}
+
+button.dot[aria-pressed="true"]::before {
+  background: var(--accent--lime--P3--600);
+  transform: scale(1.2);
 }
 
 button.dot:focus-visible {
-  outline: 2px solid var(--brand--teal-bright--P3--600);
-  outline-offset: 2px;
+  outline: 2px solid var(--focus--ring);
+  outline-offset: -3px;
 }
 
 /* slider comparison */
@@ -1100,12 +1112,7 @@ main {
   margin-top: 1.4rem;
 }
 
-/* Clip the side-controls / dots when the viewport gets narrow enough that
-   they would otherwise overflow off the right edge — keeps the image canvas
-   from shifting around as the viewport shrinks.
-   Restricted to direct children of main so it doesn't apply to the nested
-   <section class="section-visually-lossless"> inside .w-embed (which would
-   clip the dots that sit just outside .container-2col-span). */
+/* Contain the comparison overlays without clipping the nested image selectors. */
 main > .section-jpeg-comparison,
 main > .section-avif-comparison,
 main > .section-visually-lossless,
@@ -1461,7 +1468,6 @@ main > .section-lossless-transcoding {
 
 .section-jpeg-comparison .side-controls .dots,
 .section-avif-comparison .side-controls .dots {
-  margin-left: 0;
   padding-top: 0.125rem;
 }
 
@@ -1634,6 +1640,7 @@ main > .section-lossless-transcoding {
 
   .section-jpeg-comparison .side-controls .dots,
   .section-avif-comparison .side-controls .dots {
+    --dot-target: clamp(24px, 6vw, 44px);
     grid-column: 1;
     justify-self: start;
     flex-direction: row;
@@ -1656,11 +1663,6 @@ main > .section-lossless-transcoding {
     padding-bottom: 0;
     position: relative;
     z-index: 20;
-  }
-
-  .section-jpeg-comparison .side-controls .dots .dot,
-  .section-avif-comparison .side-controls .dots .dot {
-    margin: 0 5px;
   }
 
   .jpeg-jxl-tabs .tabs__button::before,
