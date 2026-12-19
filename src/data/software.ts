@@ -200,6 +200,32 @@ export const software: SoftwareEntry[] = [
     logo: '/images/sw_mihon.png',
   },
   {
+    id: 'moremoretools-jxl-viewer',
+    name: 'MoreMoreTools JXL Viewer',
+    url: 'https://moremoretools.com/jxl-viewer/',
+    category: 'view',
+    also: ['convert'],
+    platforms: ['browser'],
+    description:
+      'Open JPEG XL images in the browser and export them to PNG, JPG, or WebP individually or as a batch ZIP.',
+    capabilities: ['open'],
+    requirements:
+      'Decodes locally in a Web Worker using WebAssembly libjxl; free with no account. Animated JXL displays the first frame.',
+    sources: [
+      {
+        label: 'Format notes and measured conversion sizes',
+        url: 'https://moremoretools.com/blog/what-is-a-jxl-file/',
+      },
+    ],
+    links: [
+      {
+        label: 'Public sample .jxl test fixture',
+        url: 'https://github.com/nextCY/moremoretools-test-samples',
+      },
+    ],
+    logo: '/images/sw_moremoretools.svg',
+  },
+  {
     id: 'swayimg',
     name: 'Swayimg',
     url: 'https://github.com/artemsen/swayimg',
