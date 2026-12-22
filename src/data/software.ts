@@ -232,6 +232,22 @@ export const software: SoftwareEntry[] = [
     logo: '/images/sw_xnview.png',
   },
   {
+    id: 'ieye',
+    name: 'Image Eye',
+    url: 'https://www.fmjsoft.com/imageeye.html',
+    category: 'view',
+    platforms: ['windows'],
+    description: 'Highly optimized free image viewer for Windows',
+    sources: [
+      {
+        label: 'Support details',
+        url: 'https://www.fmjsoft.com/imageeye.html',
+      },
+    ],
+    capabilities: ['open'],
+    logo: '/images/sw_ieye.png',
+  },
+  {
     id: 'jpegxl-wic',
     name: 'JPEG XL WIC codec',
     url: 'https://github.com/mirillis/jpegxl-wic',
