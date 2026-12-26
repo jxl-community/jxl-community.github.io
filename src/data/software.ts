@@ -80,6 +80,25 @@ export const categories: {
   },
 ];
 export const software: SoftwareEntry[] = [
+    {
+    id: 'jxlab',
+    name: 'JXLAB',
+    url: 'https://apps.apple.com/app/jxlab/id6783885508',
+    category: 'edit',
+    also: ['convert'],
+    platforms: ['macos'],
+    description:
+      'JPEG XL conversion and image preparation with batch processing, multilayer support, and before-and-after previews.',
+    capabilities: ['open', 'export', 'animation', 'metadata'],
+    requirements: 'macOS 14.6 or newer; paid app.',
+    logo: '/images/sw_jxlab.svg',
+    sources: [
+      {
+        label: 'Mac App Store',
+        url: 'https://apps.apple.com/app/jxlab/id6783885508',
+      },
+    ],
+  },
   {
     id: 'aspect',
     name: 'Aspect',
