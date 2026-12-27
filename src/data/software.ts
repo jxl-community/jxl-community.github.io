@@ -135,6 +135,30 @@ export const software: SoftwareEntry[] = [
     logo: '/images/sw_irfanview.png',
   },
   {
+    id: 'jpeg-xl-image-viewer',
+    name: 'JPEG XL Image Viewer',
+    url: 'https://play.google.com/store/apps/details?id=com.stormtech.jpegxlimageviewer',
+    category: 'view',
+    also: ['convert'],
+    platforms: ['android'],
+    description: 'Image viewer with folder thumbnails, HDR, and batch conversion from JPEG XL.',
+    sources: [
+      {
+        label: 'How it opens JXL files',
+        url: 'https://jpeg-xl-image-viewer.web.app/open-jxl-files-on-android.html',
+      },
+    ],
+    links: [
+      {
+        label: 'Converting JXL to JPG or PNG',
+        url: 'https://jpeg-xl-image-viewer.web.app/convert-jxl-to-jpg-on-android.html',
+      },
+    ],
+    capabilities: ['open', 'jpeg-reconstruction', 'animation', 'metadata'],
+    requirements: 'Free with ads; closed source.',
+    logo: '/images/sw_jpeg-xl-image-viewer.png',
+  },
+  {
     id: 'jpegview',
     name: 'JPEGView',
     url: 'https://github.com/sylikc/jpegview/releases',
