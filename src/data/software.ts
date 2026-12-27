@@ -200,6 +200,17 @@ export const software: SoftwareEntry[] = [
     logo: '/images/sw_mihon.png',
   },
   {
+    id: 'n1-viewer',
+    name: 'N1 Viewer',
+    url: 'https://n1viewer.com/',
+    category: 'view',
+    platforms: ['windows'],
+    description: 'Windows photo viewer with JPEG XL browsing, comparison, culling and color-managed HDR presentation.',
+    capabilities: ['open'],
+    requirements: 'Requires the Microsoft JPEG XL Image Extension / WIC decoder. SDR and Rec.2020 PQ HDR verified in version 10.8.72.0; HLG files currently display in SDR. Commercial application with a free trial.',
+    sources: [{ label: 'JPEG XL support', url: 'https://n1viewer.com/jpeg-xl-viewer/' }],
+  },
+  {
     id: 'swayimg',
     name: 'Swayimg',
     url: 'https://github.com/artemsen/swayimg',
