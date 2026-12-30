@@ -96,6 +96,24 @@ export const software: SoftwareEntry[] = [
     logo: '/images/sw_aspect.png',
   },
   {
+    id: 'deneb',
+    name: 'Deneb',
+    url: 'https://github.com/embistel/Deneb',
+    category: 'view',
+    platforms: ['windows'],
+    description: 'Fast image viewer with HDR tone mapping and Explorer thumbnails for JPEG XL.',
+    capabilities: ['open', 'animation'],
+    requirements: 'Decodes JPEG XL with libjxl; Explorer thumbnails come from its own thumbnail handler.',
+    sources: [
+      {
+        label: 'README',
+        url: 'https://github.com/embistel/Deneb#readme',
+      },
+    ],
+    keywords: ['jxl viewer', 'thumbnails', 'hdr'],
+    logo: '/images/sw_deneb.svg',
+  },
+  {
     id: 'imageglass',
     name: 'ImageGlass',
     url: 'https://imageglass.org/',
